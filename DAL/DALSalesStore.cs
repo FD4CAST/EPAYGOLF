@@ -25,7 +25,7 @@ namespace DAL
 	   $" , isnull([GGCRedemption], 0.00) * 100 as GGCRedemption " +
 	   $"  , isnull([TransactionFee], 0.00) * 100 as TransactionFee " +
 	   $" , [IsActive], [IsDeleted], [CreatedAt], [CreatedBy], [UpdatedAt], [UpdatedBy] " +
-       $" FROM[EPAYGOLF].[dbo].[Commissions] " +
+       $" FROM [dbo].[Commissions] " +
        $" Where IsActive = 1 and IsDeleted = 0 " +
        $" order by CreatedAt desc");
 			var Data = dapper.Query<SalesStoreEntity>(Query, null, null, true, null, CommandType.Text);
@@ -41,7 +41,7 @@ namespace DAL
 	   $" , isnull([GGCRedemption], 0.00) * 100 as GGCRedemption " +
 	   $"  , isnull([TransactionFee], 0.00) * 100 as TransactionFee " +
 	   $" , [IsActive], [IsDeleted], [CreatedAt], [CreatedBy], [UpdatedAt], [UpdatedBy] " +
-	   $" FROM[EPAYGOLF].[dbo].[Commissions] " +
+	   $" FROM [dbo].[Commissions] " +
 	   $" Where IsActive = 1 and IsDeleted = 0 " +
 				$" and CommisionID = " + ID);
 			var Data = dapper.Query<SalesStoreEntity>(Query, null, null, true, null, CommandType.Text);

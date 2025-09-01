@@ -125,25 +125,28 @@ namespace DAL
         }
         public UsersEntity GetUserDetail(string username, string password)
         {
+            string sql = @"
+        SELECT 
+            [UsersID],
+            [UserName],
+            [Email],
+            [loginuser],
+            [password],
+            [Role],
+            [IsActive],
+            [IsDeleted],
+            [CreatedAt],
+            [CreatedBy],
+            [UpdatedAt],
+            [UpdatedBy]
+        FROM [dbo].[Users]
+        WHERE IsActive = 1 AND IsDeleted = 0
+          AND loginuser = @Username
+          AND password = @Password";
 
-            string Query = string.Format($"SELECT [UsersID] " +
-                $", [UserName] " +
-                $", [Email] " +
-                $", [loginuser] " +
-                $", [password] " +
-                $", [Role] " +
-                $", [IsActive] " +
-                $", [IsDeleted] " +
-                $", [CreatedAt] " +
-                $", [CreatedBy] " +
-                $", [UpdatedAt] " +
-                $", [UpdatedBy] " +
-                $" FROM [dbo].[Users] " +
-                $"  where IsActive = 1 and IsDeleted = 0 " +
-                $" and loginuser = '" + username + "'"+
-                $" and password= '" + password + "'") ;
-            var Data = dapper.Query<UsersEntity>(Query, null, null, true, null, CommandType.Text);
-            return Data.ToList().FirstOrDefault();
+            var data = dapper.Query<UsersEntity>(sql, new { Username = username, Password = password }, null, true, null, CommandType.Text);
+            return data.FirstOrDefault();
         }
+
     }
 }
