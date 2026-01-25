@@ -182,6 +182,9 @@ namespace DAL
 	  $" , r.[VATDueOnCommission], r.[AmountPayableToStore], r.[StatementCreated] " +
 	  $" , r.[StatementNumber], r.[StatementAmount], r.[IsActive], r.[IsDeleted] " +
 	  $" , r.[CreatedAt], r.[CreatedBy], r.[UpdatedAt], r.[UpdatedBy] , r.RemainingRedemptionAmount " +
+	   $" , sr.[Address1]  Address1" +
+		$" , sr.[Address2]  Address2" +
+		$" , sr.[CityTown]  CityTown" +
 	  $" , sr.[PostCode]  Postcode" +
 	   $" , sr.[UserID]  UserID " +
 	   $" , sr.[Email]  Email " +

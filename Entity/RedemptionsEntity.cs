@@ -50,7 +50,11 @@ namespace Entity
 		public string AccountNumber { get; set; }
 
 		public string NameBankAccountHolder { get; set; }
-	}
+        public string Address1 { get; set; }
+		public string Address2 { get; set; }
+		public string CityTown { get; set; }
+  
+    }
 	public class RedeptionImportDataEntity
 	{
 		public Int64 ID { get; set; }
@@ -88,6 +92,10 @@ namespace Entity
 		public decimal AmountPayable { get; set; }
         public decimal InvoiceTotal { get; set; }
         public string baseURL { get; set; }
-        public List<RedemptionsEntity> lstRedemptions { get; set; }
+        public string Address1 { get; set; }
+		public string Address2 { get; set; }
+		public string CityTown { get; set; }
+		public string Postcode { get; set; }
+		public List<RedemptionsEntity> lstRedemptions { get; set; }
 	}
 }

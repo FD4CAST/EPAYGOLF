@@ -29,6 +29,9 @@ namespace Entity
         public Int64 UserId { get; set; }
 		public string UserName { get; set; }
         public string EmailTo { get; set; }
-
+		public string Address1 { get; set; }
+		public string Address2 { get; set; }
+		public string CityTown { get; set; }
+        public string Postcode { get; set; }
     }
 }

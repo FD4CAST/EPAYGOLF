@@ -1030,7 +1030,10 @@ namespace EPAYGOLF.Controllers
 				invoiceEntity.ProductCommission = redempreportresult != null ? redempreportresult.Sum(x => x.ProductAmount) * -1 : 0;
 				invoiceEntity.VATDue = redempreportresult != null ? redempreportresult.Sum(x => x.VATDueOnCommission) * -1 : 0;
 				invoiceEntity.AmountPayable = redempreportresult != null ? redempreportresult.Sum(x => x.AmountPayableToStore) * -1 : 0;
-
+				invoiceEntity.Address1 = redempreportresult != null ? redempreportresult.FirstOrDefault().Address1 : "";
+				invoiceEntity.Address2 = redempreportresult != null ? redempreportresult.FirstOrDefault().Address2 : "";
+				invoiceEntity.CityTown = redempreportresult != null ? redempreportresult.FirstOrDefault().CityTown : "";
+				invoiceEntity.Postcode = redempreportresult != null ? redempreportresult.FirstOrDefault().Postcode : "";
 				int invoicesaveresult = _redemptionsRepository.SaveInvoiceInformation(invoiceEntity);
 
 				if (invoicesaveresult > 0)
@@ -1054,6 +1057,10 @@ namespace EPAYGOLF.Controllers
 					redemptionsRemittance.ProductCommission = invoiceEntity.ProductCommission;
 					redemptionsRemittance.VATDue = invoiceEntity.VATDue;
 					redemptionsRemittance.AmountPayable = invoiceEntity.AmountPayable;
+					redemptionsRemittance.Address1 = invoiceEntity.Address1;
+					redemptionsRemittance.Address2 = invoiceEntity.Address2;
+					redemptionsRemittance.CityTown = invoiceEntity.CityTown;
+					redemptionsRemittance.Postcode = invoiceEntity.Postcode;
 					redemptionsRemittance.InvoiceTotal = invoiceEntity.ProductCommission + invoiceEntity.VATDue;
 					if (redempreportresult != null && redempreportresult.Count > 0)
 					{
@@ -1213,6 +1220,10 @@ namespace EPAYGOLF.Controllers
 					invoiceEntity.AmountPayable = redempreportresult != null ? redempreportresult.Sum(x => x.AmountPayableToStore) * -1 : 0;
 					invoiceEntity.DatePeriod = _request.startDate.Value.ToString("dd-MMM-yyyy") + " To " + _request.endDate.Value.ToString("dd-MMM-yyyy");
 					invoiceEntity.UserId = _request.userId;
+					invoiceEntity.Address1 = redempreportresult != null ? redempreportresult.FirstOrDefault().Address1 : "";
+					invoiceEntity.Address2 = redempreportresult != null ? redempreportresult.FirstOrDefault().Address2 : "";
+					invoiceEntity.CityTown = redempreportresult != null ? redempreportresult.FirstOrDefault().CityTown : "";
+					invoiceEntity.Postcode = redempreportresult != null ? redempreportresult.FirstOrDefault().Postcode : "";
 					if (invoiceEntity.AmountPayable <= 0)
 					{
 						return Json(new { isAmountPayable = true, StoreName = _request.redemstorename.Split("| ")[1].ToString()});
@@ -1242,6 +1253,10 @@ namespace EPAYGOLF.Controllers
 						redemptionsRemittance.VATDue = invoiceEntity.VATDue;
 						redemptionsRemittance.AmountPayable = invoiceEntity.AmountPayable;
 						redemptionsRemittance.InvoiceTotal = invoiceEntity.ProductCommission + invoiceEntity.VATDue;
+						redemptionsRemittance.Address1 = invoiceEntity.Address1;
+						redemptionsRemittance.Address2 = invoiceEntity.Address2;
+						redemptionsRemittance.CityTown = invoiceEntity.CityTown;
+						redemptionsRemittance.Postcode = invoiceEntity.Postcode;
 						if (redempreportresult != null && redempreportresult.Count > 0)
 						{
 							redemptionsRemittance.lstRedemptions = redempreportresult;
@@ -1268,7 +1283,7 @@ namespace EPAYGOLF.Controllers
 				string htmlHeader = "<html><head><style>    .header { text-align: right; font-size: 10pt;margin-top:10px; }</style></head><body> <div class='header'><img src='"+headerimgpath+"'  />  </div></body></html>";
 
 				// HTML content for the footer
-				string htmlFooter = "<html>\r\n                <head>\r\n                    <style>\r\n                        .footer { text-align: center; font-size: 10pt; height: 100px;}\r\n                    </style>\r\n                </head>\r\n                <body> <div class='footer'><div style =\"float:left;text-align:left\">\r\n\t\t\t<p>The Golf Gift Card Company Limited</p>\r\n\t\t\t<p>A company registered by guarantee</p>\r\n\t\t\t<p>\r\n\t\t\t\tCompany Registration: 14242436\r\n\t\t\t</p>\r\n\t\t\t<p>\r\n\t\t\t\tVAT Number: 438075778\r\n\t\t\t</p>\r\n\t\t</div>\r\n\t\t<div style=\"float:right;text-align:left;\">\r\n\t\t\t<br />\r\n\t\t\t<br />\r\n\t\t\tInvoice No: " + redemptionsRemittance.InvoiceNumber + "\r\n\t\t</div></div>\r\n                </body>\r\n            </html> ";
+				string htmlFooter = "<html>\r\n                <head>\r\n                    <style>\r\n                        .footer { text-align: center; font-size: 10pt; height: 100px;}\r\n                    </style>\r\n                </head>\r\n                <body> <div class='footer'><div style =\"float:left;text-align:left\">\r\n\t\t\t<p>Stour Edge Ltd</p>\r\n\t\t\t<p>A company registered by guarantee</p>\r\n\t\t\t<p>\r\n\t\t\t\tCompany Registration: 14242436\r\n\t\t\t</p>\r\n\t\t\t<p>\r\n\t\t\t\tVAT Number: 438075778\r\n\t\t\t</p>\r\n\t\t</div>\r\n\t\t<div style=\"float:right;text-align:left;\">\r\n\t\t\t<br />\r\n\t\t\t<br />\r\n\t\t\tInvoice No: " + redemptionsRemittance.InvoiceNumber + "\r\n\t\t</div></div>\r\n                </body>\r\n            </html> ";
 				
 				string filename = "Remittance_" + redemptionsRemittance.InvoiceNumber + "_" + redemptionsRemittance.StoreID + "_" + redemptionsRemittance.StoreName + ".pdf";
 				string filePath = dirPath + "\\" + filename;
