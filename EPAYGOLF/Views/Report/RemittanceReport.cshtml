@@ -147,11 +147,30 @@
 
 		<div class="col col-md-12">
 			<label class="col-md-4">
-				<strong>Store Name:</strong> @Model.StoreName <br />
-				<strong>Address1:</strong> @Model.Address1 <br />
-				<strong>Address2:</strong> @Model.Address2 <br />
-				<strong>City/Town:</strong> @Model.CityTown <br />
-				<strong>Postcode:</strong> @Model.Postcode
+				@if (!string.IsNullOrWhiteSpace(Model.StoreName))
+				{
+					<strong>Store Name:</strong> @Model.StoreName <br />
+				}
+
+				@if (!string.IsNullOrWhiteSpace(Model.Address1))
+				{
+					@Model.Address1 <br />
+				}
+
+				@if (!string.IsNullOrWhiteSpace(Model.Address2))
+				{
+					@Model.Address2 <br />
+				}
+
+				@if (!string.IsNullOrWhiteSpace(Model.CityTown))
+				{
+					@Model.CityTown <br />
+				}
+
+				@if (!string.IsNullOrWhiteSpace(Model.Postcode))
+				{
+					@Model.Postcode
+				}
 			</label>
 
 			<div class="col col-md-8" style="float:right;">
@@ -261,12 +280,32 @@
 		<h1>Invoice</h1>
 		<div class="col col-md-12">
 			<label class="col-md-4">
-				<strong>Store Name:</strong> @Model.StoreName <br />
-				<strong>Address1:</strong> @Model.Address1 <br />
-				<strong>Address2:</strong> @Model.Address2 <br />
-				<strong>City/Town:</strong> @Model.CityTown <br />
-				<strong>Postcode:</strong> @Model.Postcode
+				@if (!string.IsNullOrWhiteSpace(Model.StoreName))
+				{
+					<strong>Store Name:</strong> @Model.StoreName <br />
+				}
+
+				@if (!string.IsNullOrWhiteSpace(Model.Address1))
+				{
+					 @Model.Address1 <br />
+				}
+
+				@if (!string.IsNullOrWhiteSpace(Model.Address2))
+				{
+					 @Model.Address2 <br />
+				}
+
+				@if (!string.IsNullOrWhiteSpace(Model.CityTown))
+				{
+					 @Model.CityTown <br />
+				}
+
+				@if (!string.IsNullOrWhiteSpace(Model.Postcode))
+				{
+					@Model.Postcode
+				}
 			</label>
+
 
 			<div class="col col-md-8" style="float:right;">
 				<table class="table table-bordered">
